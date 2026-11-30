@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Bites - College Canteen</title>
+  <style>
+    /* Reset & Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      color: white;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    header h1 {
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    /* Main Responsive Layout */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* Section Headings */
+    h2 {
+      margin-bottom: 1rem;
+      color: #2c3e50;
+      border-bottom: 2px solid #ff6b35;
+      padding-bottom: 0.4rem;
+      display: inline-block;
+    }
+
+    /* Food Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .food-card {
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .food-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .food-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      background-color: #fff3e0;
+    }
+
+    .food-info {
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .food-info h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+      color: #222;
+    }
+
+    .price {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #27ae60;
+      margin-bottom: 0.8rem;
+    }
+
+    .add-btn {
+      background-color: #ff6b35;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      width: 100%;
+      transition: background 0.2s;
+    }
+
+    .add-btn:hover {
+      background-color: #e85a26;
+    }
+
+    /* Cart Section */
+    .cart-section {
+      background: #ffffff;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 1.5rem;
+    }
+
+    .cart-list {
+      list-style: none;
+      margin-bottom: 1.2rem;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid #eee;
+      gap: 0.5rem;
+    }
+
+    .cart-item-details {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .cart-item-sub {
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .remove-btn {
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      padding: 0.35rem 0.65rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .remove-btn:hover {
+      background-color: #c0392b;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: #888;
+      padding: 1.5rem 0;
+      font-style: italic;
+    }
+
+    .total-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      padding-top: 0.8rem;
+      border-top: 2px solid #eee;
+      margin-bottom: 1rem;
+    }
+
+    .clear-btn {
+      background-color: #34495e;
+      color: white;
+      border: none;
+      padding: 0.7rem;
+      width: 100%;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .clear-btn:hover {
+      background-color: #2c3e50;
+    }
+
+    /* Responsive Media Query for Tablets & Mobile */
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-section {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header with Canteen Name -->
+  <header>
+    <h1>Campus Bites Canteen</h1>
+    <p>Fresh, Quick & Pocket-Friendly Meals for Students</p>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    
+    <!-- Menu Section (6 Food Items) -->
+    <section>
+      <h2>Today's Menu</h2>
+      <div class="menu-grid" id="menu-grid">
+        <!-- Food items are rendered dynamically by JavaScript -->
+      </div>
+    </section>
+
+    <!-- Cart Section -->
+    <aside class="cart-section">
+      <h2>Your Cart</h2>
+      <ul class="cart-list" id="cart-list">
+        <li class="empty-msg">Your cart is empty. Add items from the menu!</li>
+      </ul>
+
+      <div class="total-box">
+        <span>Total Bill:</span>
+        <span>₹<span id="total-amount">0</span></span>
+      </div>
+
+      <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+    </aside>
+
+  </div>
+
+  <script>
+    // Helper function to generate offline-safe food images
+    function createFoodImage(emoji, bgColor) {
+      const svg = `<svg xmlns='http://w3.org' width='300' height='180'>
+        <rect width='100%' height='100%' fill='${bgColor}'/>
+        <text x='50%' y='55%' font-size='72' text-anchor='middle' dominant-baseline='middle'>${emoji}</text>
+      </svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    // At least 5 food items with images, names, and prices
+    const menuItems = [
+      { id: 1, name: "Veg Burger", price: 60, img: createFoodImage("🍔", "#ffeaa7") },
+      { id: 2, name: "Masala Dosa", price: 70, img: createFoodImage("🥞", "#fab1a0") },
+      { id: 3, name: "Cheese Pizza Slice", price: 90, img: createFoodImage("🍕", "#ff7675") },
+      { id: 4, name: "Paneer Sandwich", price: 50, img: createFoodImage("🥪", "#55efc4") },
+      { id: 5, name: "French Fries", price: 45, img: createFoodImage("🍟", "#fdcb6e") },
+      { id: 6, name: "Cold Coffee", price: 40, img: createFoodImage("🥤", "#74b9ff") }
+    ];
+
+    // Cart array to store selected items
+    let cart = [];
+
+    // Render Menu Items on Page Load
+    function renderMenu() {
+      const menuGrid = document.getElementById("menu-grid");
+      menuGrid.innerHTML = "";
+
+      menuItems.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "food-card";
+        card.innerHTML = `
+          <img src="${item.img}" alt="${item.name}">
+          <div class="food-info">
+            <h3>${item.name}</h3>
+            <p class="price">₹${item.price}</p>
+            <button class="add-btn" onclick="addToCart(${item.id})">Add to Cart</button>
+          </div>
+        `;
+        menuGrid.appendChild(card);
+      });
+    }
+
+    // Add Food Item to Cart
+    function addToCart(id) {
+      const selectedItem = menuItems.find((item) => item.id === id);
+      const existingItem = cart.find((item) => item.id === id);
+
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ ...selectedItem, quantity: 1 });
+      }
+
+      updateCart();
+    }
+
+    // Remove Item from Cart
+    function removeFromCart(id) {
+      const itemIndex = cart.findIndex((item) => item.id === id);
+      if (itemIndex !== -1) {
+        if (cart[itemIndex].quantity > 1) {
+          cart[itemIndex].quantity -= 1;
+        } else {
+          cart.splice(itemIndex, 1);
+        }
+      }
+
+      updateCart();
+    }
+
+    // Clear All Selected Items
+    function clearCart() {
+      cart = [];
+      updateCart();
+    }
+
+    // Update Cart UI and Calculate Total Bill Automatically
+    function updateCart() {
+      const cartList = document.getElementById("cart-list");
+      const totalAmountEl = document.getElementById("total-amount");
+
+      cartList.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartList.innerHTML = `<li class="empty-msg">Your cart is empty. Add items from the menu!</li>`;
+        totalAmountEl.textContent = "0";
+        return;
+      }
+
+      let totalBill = 0;
+
+      cart.forEach((item) => {
+        const itemTotal = item.price * item.quantity;
+        totalBill += itemTotal;
+
+        const li = document.createElement("li");
+        li.className = "cart-item";
+        li.innerHTML = `
+          <div class="cart-item-details">
+            <div class="cart-item-name">${item.name} (x${item.quantity})</div>
+            <div class="cart-item-sub">₹${item.price} each &bull; Subtotal: ₹${itemTotal}</div>
+          </div>
+          <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
+        `;
+        cartList.appendChild(li);
+      });
+
+      totalAmountEl.textContent = totalBill;
+    }
+
+    // Initialize the Menu
+    renderMenu();
+  </script>
+</body>
+</html>
